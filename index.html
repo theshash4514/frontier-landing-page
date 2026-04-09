@@ -198,13 +198,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      opacity: 0.5;
-      transition: opacity 0.3s;
-      filter: brightness(0) invert(1);
+      opacity: 0.7;
+      transition: opacity 0.2s;
     }
 
     .logo-item:hover {
-      opacity: 0.9;
+      opacity: 1;
     }
 
     .logo-item img {
@@ -909,7 +908,6 @@
   <!-- HERO -->
   <section class="hero">
     <div class="container">
-      <div class="hero-tag">Frontier Tech Go-to-Market</div>
       <h1>We Take <span>Frontier Tech</span> to Market</h1>
       <p class="hero-sub">Your technology is years ahead. Your sales pipeline shouldn't be years behind. Crescendo builds GTM engines that drives leads for frontier tech teams.</p>
       <a href="https://calendly.com/shash-singh/30-min-call" class="hero-cta" target="_blank">Book Your Free Strategy Call</a>
@@ -927,7 +925,7 @@
         <span class="logo-item"><img src="https://www.helika.io/wp-content/uploads/2023/09/Helika_Logo.png" alt="Helika"></span>
         <span class="logo-item"><img src="https://cdn.prod.website-files.com/66042185882fa3428f4dd6f1/662bee5b5ef7ed094186a56a_frodobots_ai_logo.png" alt="Frodobots"></span>
         <span class="logo-item"><img src="https://aethir.com/icon.svg" alt="Aethir"></span>
-        <span class="logo-item"><img src="https://cdn.prod.website-files.com/67386c2012ab66f45bce4248/678418936988134c38f5bbc4_nrn-agents-logo--black.png" alt="NRN Agents"></span>
+        <span class="logo-item"><img src="https://cdn.prod.website-files.com/67386c2012ab66f45bce4248/678418936988134c38f5bbc4_nrn-agents-logo--black.png" alt="NRN Agents" style="filter: brightness(0) invert(1);"></span>
         <span class="logo-item"><img src="https://cdn.prod.website-files.com/680b884d38733122a923739b/68b92e3f6dc11e1fbb605c2f_token%20logo.png" alt="0G Labs"></span>
       </div>
     </div>
@@ -1192,6 +1190,13 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    function toggleMenu() {
+      document.querySelector('.mobile-menu-btn').classList.toggle('active');
+      document.getElementById('mobileNav').classList.toggle('open');
+    }
+  </script>
 
 </body>
 </html>
