@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crescendo — We Take Frontier Tech to Market</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0a0a;
+      --bg-secondary: #141414;
+      --bg-card: #1a1a1a;
+      --accent: #f26522;
+      --accent-hover: #ff7b3a;
+      --text-primary: #ffffff;
+      --text-secondary: #a0a0a0;
+      --text-muted: #888888;
+      --border: #222222;
+      --radius: 12px;
+      --radius-lg: 20px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    *:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: var(--text-primary) !important;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-hover);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 120px 0 80px;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(242, 101, 34, 0.1);
+      border: 1px solid rgba(242, 101, 34, 0.3);
+      color: var(--accent);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 28px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin: 0 auto 40px;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--text-primary);
+      padding: 16px 36px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .hero-cta:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .hero-proof {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ===== LOGO BAR ===== */
+    .logos {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .logos-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .logos-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .logo-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.5;
+      transition: opacity 0.3s;
+      filter: brightness(0) invert(1);
+    }
+
+    .logo-item:hover {
+      opacity: 0.9;
+    }
+
+    .logo-item img {
+      height: 28px;
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+    }
+
+    /* ===== PROBLEM ===== */
+    .problem {
+      padding: 100px 0;
+    }
+
+    .problem-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .problem-header h2 {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .problem-header p {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .problem-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+    }
+
+    .problem-card .icon {
+      display: none;
+    }
+
+    .problem-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+
+    .problem-card p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ===== CASE STUDIES ===== */
+    .cases {
+      padding: 100px 0;
+      background: var(--bg-secondary);
+    }
+
+    .cases-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .cases-header h2 {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .case-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      transition: border-color 0.2s;
+    }
+
+    .case-card:hover {
+      border-color: var(--accent);
+    }
+
+    .case-company {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: none;
+    }
+
+    .case-logo {
+      height: 32px;
+      margin-bottom: 16px;
+    }
+
+    .case-logo img {
+      height: 100%;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+    }
+
+    .case-metric {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    .case-desc {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .case-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .case-tag {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials {
+      padding: 100px 0;
+    }
+
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .testimonials-header h2 {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+    }
+
+    .testimonial-quote {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .testimonial-quote::before {
+      content: '"';
+      color: var(--accent);
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 0;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .testimonial-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: white;
+      overflow: hidden;
+    }
+
+    .testimonial-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .testimonial-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .testimonial-role {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ===== SERVICES ===== */
+    .services {
+      padding: 100px 0;
+      background: var(--bg-secondary);
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .services-header h2 {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .services-header p {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      transition: border-color 0.2s;
+    }
+
+    .service-card:hover {
+      border-color: rgba(242, 101, 34, 0.4);
+    }
+
+    .service-number {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ===== TEAM ===== */
+    .team {
+      padding: 100px 0;
+    }
+
+    .team-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .team-header h2 {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .team-header p {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .team-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      text-align: center;
+    }
+
+    .team-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #ff9a5c);
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      overflow: hidden;
+    }
+
+    .team-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .team-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .team-title {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .team-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .team-links {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .team-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .team-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ===== FIT SECTION ===== */
+    .fit {
+      padding: 100px 0;
+      background: var(--bg-secondary);
+    }
+
+    .fit-inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .fit-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .fit-header h2 {
+      font-size: clamp(28px, 3.5vw, 40px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.2;
+    }
+
+    .fit-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .fit-col h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .fit-col.good h3 {
+      color: #4ade80;
+    }
+
+    .fit-col.bad h3 {
+      color: #f87171;
+    }
+
+    .fit-col ul {
+      list-style: none;
+    }
+
+    .fit-col li {
+      font-size: 16px;
+      color: var(--text-secondary);
+      padding: 8px 0;
+      padding-left: 28px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .fit-col.good li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #4ade80;
+      font-weight: 700;
+    }
+
+    .fit-col.bad li::before {
+      content: '✗';
+      position: absolute;
+      left: 0;
+      color: #f87171;
+      font-weight: 700;
+    }
+
+    /* ===== CTA ===== */
+    .final-cta {
+      padding: 120px 0;
+      text-align: center;
+    }
+
+    .cta-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .cta-inner h2 {
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .cta-inner p {
+      font-size: 17px;
+      color: var(--text-secondary);
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--text-primary);
+      padding: 18px 44px;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .cta-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .cta-subtext {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* ===== MOBILE MENU ===== */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mobile-menu-btn span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .mobile-menu-btn.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .mobile-menu-btn.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .mobile-menu-btn.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 65px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 10, 10, 0.98);
+      backdrop-filter: blur(20px);
+      z-index: 99;
+      padding: 40px 24px;
+    }
+
+    .mobile-nav.open {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .mobile-nav a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: 600;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-nav .mobile-cta {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--text-primary);
+      padding: 16px 32px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      margin-top: 16px;
+      border: none;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .problem-grid,
+      .testimonial-grid,
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .case-grid,
+      .team-grid,
+      .fit-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: flex;
+      }
+
+      .hero {
+        padding: 80px 0 60px;
+      }
+
+      .logos-row {
+        gap: 24px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container nav-inner">
+      <div class="nav-logo">CRESCENDO</div>
+      <ul class="nav-links">
+        <li><a href="#cases">Results</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="https://calendly.com/shash-singh/30-min-call" class="nav-cta" target="_blank">Free Strategy Call</a></li>
+      </ul>
+      <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#cases" onclick="toggleMenu()">Results</a>
+    <a href="#services" onclick="toggleMenu()">Services</a>
+    <a href="#reviews" onclick="toggleMenu()">Reviews</a>
+    <a href="#team" onclick="toggleMenu()">Team</a>
+    <a href="https://calendly.com/shash-singh/30-min-call" class="mobile-cta" target="_blank">Free Strategy Call</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-tag">Frontier Tech Go-to-Market</div>
+      <h1>We Take <span>Frontier Tech</span> to Market</h1>
+      <p class="hero-sub">Your technology is years ahead. Your sales pipeline shouldn't be years behind. Crescendo builds GTM engines that drives leads for frontier tech teams.</p>
+      <a href="https://calendly.com/shash-singh/30-min-call" class="hero-cta" target="_blank">Book Your Free Strategy Call</a>
+      <p class="hero-proof">30 minutes. No pitch deck required. Just bring your toughest growth question.</p>
+    </div>
+  </section>
+
+  <!-- LOGO BAR -->
+  <section class="logos">
+    <div class="container">
+      <p class="logos-label">Trusted by AI & Robotics Teams</p>
+      <div class="logos-row">
+        <span class="logo-item"><img src="https://geodnet.com/assets/logo.svg" alt="GEODNET"></span>
+        <span class="logo-item"><img src="https://codecflow.ai/codecflow/logo/codecflow-nobleed.svg" alt="CodecFlow"></span>
+        <span class="logo-item"><img src="https://www.helika.io/wp-content/uploads/2023/09/Helika_Logo.png" alt="Helika"></span>
+        <span class="logo-item"><img src="https://cdn.prod.website-files.com/66042185882fa3428f4dd6f1/662bee5b5ef7ed094186a56a_frodobots_ai_logo.png" alt="Frodobots"></span>
+        <span class="logo-item"><img src="https://aethir.com/icon.svg" alt="Aethir"></span>
+        <span class="logo-item"><img src="https://cdn.prod.website-files.com/67386c2012ab66f45bce4248/678418936988134c38f5bbc4_nrn-agents-logo--black.png" alt="NRN Agents"></span>
+        <span class="logo-item"><img src="https://cdn.prod.website-files.com/680b884d38733122a923739b/68b92e3f6dc11e1fbb605c2f_token%20logo.png" alt="0G Labs"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="problem">
+    <div class="container">
+      <div class="problem-header">
+        <div class="section-tag">The Problem</div>
+        <h2>Brilliant Technology.<br>Broken Pipeline.</h2>
+        <p>Most AI and robotics companies have the same story. The tech works. The market exists. But the growth engine? That's where things fall apart.</p>
+      </div>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="icon">&#9888;</div>
+          <h3>Nobody Understands What You Do</h3>
+          <p>Your product could reshape an entire industry but you're unable to capture the attention of potential buyers. Your messaging reads like a technical whitepaper, and buyers tune out before they get to the breakthrough. The gap between what you've built and how you explain it is costing you deals every week.</p>
+        </div>
+        <div class="problem-card">
+          <div class="icon">&#9201;</div>
+          <h3>Your Growth is Inconsistent</h3>
+          <p>There's no repeatable growth system, your inbound feels like luck, and your outbound gets ignored. Throwing things against the wall worked for the first 5 customers. It won't work for the next 50.</p>
+        </div>
+        <div class="problem-card">
+          <div class="icon">&#10060;</div>
+          <h3>Generic Agencies Don't Get Deep Tech</h3>
+          <p>You've tried agencies before. They sent you a "content calendar" full of fluff that made your engineering team cringe. When your buyer is a VP of Automation at a Fortune 500, cookie-cutter B2B playbooks are a waste of budget.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section class="cases" id="cases">
+    <div class="container">
+      <div class="cases-header">
+        <div class="section-tag">Results</div>
+        <h2>We Don't Talk Theory.<br>We Show Receipts.</h2>
+      </div>
+      <div class="case-grid">
+        <div class="case-card">
+          <div class="case-logo"><img src="https://geodnet.com/assets/logo.svg" alt="GEODNET"></div>
+          <div class="case-company">GEODNET</div>
+          <div class="case-metric">Repositioned into AI & Robotics Leader</div>
+          <p class="case-desc">GEODNET had strong product-market fit but zero brand presence in the AI and robotics space. We rebuilt their narrative from the ground up, repositioned them as an AI & Robotics infrastructure company, and secured coverage from top industry voices — outperforming every market peer during our engagement.</p>
+          <div class="case-tags">
+            <span class="case-tag">Narrative Repositioning</span>
+            <span class="case-tag">Industry Thought Leader Coverage</span>
+            <span class="case-tag">GTM Strategy</span>
+          </div>
+        </div>
+        <div class="case-card">
+          <div class="case-logo"><img src="https://codecflow.ai/codecflow/logo/codecflow-nobleed.svg" alt="CodecFlow"></div>
+          <div class="case-company">CODECFLOW</div>
+          <div class="case-metric">7 B2B Leads in 1.5 Weeks</div>
+          <p class="case-desc">Cold outbound, done right. We built and executed a targeted outbound campaign for CodecFlow that generated 7 qualified B2B leads in just 10 days. Then layered on thought leader coverage from top industry voices like s4mmy to build long-term brand authority alongside short-term pipeline.</p>
+          <div class="case-tags">
+            <span class="case-tag">Outbound Pipeline</span>
+            <span class="case-tag">Thought Leader Coverage</span>
+            <span class="case-tag">B2B Lead Gen</span>
+          </div>
+        </div>
+        <div class="case-card">
+          <div class="case-logo"><img src="https://www.helika.io/wp-content/uploads/2023/09/Helika_Logo.png" alt="Helika"></div>
+          <div class="case-company">HELIKA</div>
+          <div class="case-metric">$0 to $1M ARR in 5 Months</div>
+          <p class="case-desc">Helika had zero marketing when we started. We hired 3 of their 4 BD team members, booked 60 meetings at their first major conference, and generated up to 10 enterprise leads per week through content marketing. The CEO finally had time to focus on product and engineering instead of doing sales alone.</p>
+          <div class="case-tags">
+            <span class="case-tag">Team Building</span>
+            <span class="case-tag">Content Marketing</span>
+            <span class="case-tag">B2B Sales Pipeline</span>
+          </div>
+        </div>
+        <div class="case-card">
+          <div class="case-logo"><img src="https://cdn.prod.website-files.com/66042185882fa3428f4dd6f1/662bee5b5ef7ed094186a56a_frodobots_ai_logo.png" alt="Frodobots"></div>
+          <div class="case-company">FRODOBOTS</div>
+          <div class="case-metric">2x Social Following + 150K Impressions</div>
+          <p class="case-desc">We led GTM and positioning for Frodobots' real-world AI robotics platform. Secured organic coverage from top industry voices generating 150K+ impressions, doubled their social following during the campaign period, and ran AI-focused industry events with partners like Aethir.</p>
+          <div class="case-tags">
+            <span class="case-tag">GTM Strategy</span>
+            <span class="case-tag">Founder Content</span>
+            <span class="case-tag">Industry Events</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="reviews">
+    <div class="container">
+      <div class="testimonials-header">
+        <div class="section-tag">Reviews</div>
+        <h2>Don't Just Take Our Word for It</h2>
+      </div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-quote">They've been instrumental in kickstarting our go-to-market, including building our marketing and BD team, leading strategy, refining our market message, and building key systems. They freed up large amounts of my time as CEO which allowed me to focus on enterprise sales, product, and engineering.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"><img src="https://cdn.prod.website-files.com/64d54ce464f56aacaf5adf0b/6830460e5efd5123069cdd2f_client%201.jpg" alt="Anton Umnov"></div>
+            <div>
+              <div class="testimonial-name">Anton Umnov</div>
+              <div class="testimonial-role">CEO, Helika</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-quote">Their deep expertise and strong network in the AI space have been invaluable. Beyond content marketing, they've provided critical strategic guidance, helping us navigate the market and refine our go-to-market approach. Their connections have led to several key partnerships we're now integrating with.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"><img src="https://cdn.prod.website-files.com/64d54ce464f56aacaf5adf0b/6837fff80d9b6aec3b5daeef_client-img.png" alt="Wei Xie"></div>
+            <div>
+              <div class="testimonial-name">Wei Xie</div>
+              <div class="testimonial-role">Co-founder, NRN Agents</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-quote">With Crescendo's help, we were able to move significantly faster, and they used first principles thinking to come up with innovative growth mechanisms.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"><img src="ada-heinrich.jpg" alt="Ada Heinrich"></div>
+            <div>
+              <div class="testimonial-name">Ada Heinrich</div>
+              <div class="testimonial-role">CMO, 0G Labs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="services-header">
+        <div class="section-tag">How We Work</div>
+        <h2>Six Growth Levers.<br>One Embedded Team.</h2>
+        <p>We don't hand you a strategy deck and disappear. We embed with your team and execute across every channel that moves the needle.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-number">01</div>
+          <h3>Go-to-Market Strategy & Storytelling</h3>
+          <p>We take your initial traction and build a gameplan to scale it with a repeatable sales and marketing system. This is the foundation that builds your go-to-market palace. We also go deep into storytelling so you can connect with your potential buyers.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-number">02</div>
+          <h3>Founder-Led LinkedIn Content</h3>
+          <p>Your CEO has insights that would stop a VP of Engineering mid-scroll. We turn that knowledge into a content engine — weekly posts, technical storytelling, behind-the-build narratives that attract buyers, investors, and talent. Inbound that compounds.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-number">03</div>
+          <h3>Outbound Pipeline Generation</h3>
+          <p>Targeted outreach to VP Ops, Heads of Automation, and decision-makers at your ideal accounts. Personalized, research-backed sequences that get replies — not the spray-and-pray nonsense that lands in spam. We generated 7 qualified leads in 10 days for CodecFlow.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-number">04</div>
+          <h3>Paid Ads & Demand Gen</h3>
+          <p>LinkedIn and Google campaigns targeting the exact buyers your sales team wants to talk to. Retargeting loops that move prospects from awareness to demo request. We build the paid engine, then optimize it until the CAC math works.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-number">05</div>
+          <h3>AI Augmentation</h3>
+          <p>We help in-house teams build custom AI systems to 10x output and productivity. We're on the cutting edge of using tooling such as Claude Code to build marketing and growth agents.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-number">06</div>
+          <h3>Building In-House Growth Teams</h3>
+          <p>We've built marketing and BD teams from scratch for multiple companies. When you're ready to bring growth in-house, we hire the right people, set up the CRM, build the playbooks, and hand over a machine — not a mess.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team" id="team">
+    <div class="container">
+      <div class="team-header">
+        <div class="section-tag">Who We Are</div>
+        <h2>Operators, Not Consultants</h2>
+        <p>We've built and sold companies. We've generated $80M+ in revenue for clients. Now we're applying everything we know to the companies automating the physical world.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar"><img src="shash-singh.jpg" alt="Shash Singh"></div>
+          <h3>Shash Singh</h3>
+          <div class="team-title">CMO & Co-Founder</div>
+          <p>Multi-startup founder with 2 exits (Linx Digital, ReferralOS). Scaled his last agency to $1.5M ARR. Generated $80M+ in revenue for clients across SaaS, AI, and deep tech. Doesn't do strategy decks that collect dust — builds growth engines that run.</p>
+          <div class="team-links">
+            <a href="https://x.com/_theshash" target="_blank">X / Twitter</a>
+            <a href="https://www.linkedin.com/in/shash-singh-74046348" target="_blank">LinkedIn</a>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar"><img src="wesley-anderson.jpg" alt="Wesley Anderson"></div>
+          <h3>Wesley Anderson</h3>
+          <div class="team-title">COO & Co-Founder</div>
+          <p>Board member for several publicly traded companies. Raised $15M+ in funding. Built and monetized 3 media channels with 2M+ lifetime views. Brings operational rigor and investor-grade thinking to every growth engagement.</p>
+          <div class="team-links">
+            <a href="https://x.com/Web3Wesley" target="_blank">X / Twitter</a>
+            <a href="https://www.linkedin.com/in/wesley-a-097206274/" target="_blank">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIT / DISQUALIFICATION -->
+  <section class="fit">
+    <div class="container">
+      <div class="fit-inner">
+        <div class="fit-header">
+          <div class="section-tag">Is This Right for You?</div>
+          <h2>You've Closed Your First Customers.<br>Now You Need a System.</h2>
+        </div>
+        <div class="fit-columns">
+          <div class="fit-col good">
+            <h3>You're a good fit if:</h3>
+            <ul>
+              <li>You've closed your first customers through founder-led sales and now need a repeatable system</li>
+              <li>You're building in AI, robotics, or deep tech with real product-market traction</li>
+              <li>You want a team that embeds and executes — not a consulting firm that sends reports</li>
+              <li>Your founders are willing to be the face of the brand on LinkedIn and in content</li>
+              <li>You're ready to invest in growth as seriously as you invest in R&D</li>
+            </ul>
+          </div>
+          <div class="fit-col bad">
+            <h3>Probably not a fit if:</h3>
+            <ul>
+              <li>You're pre-product or haven't closed a single paying customer yet</li>
+              <li>You want a vendor to "run some ads" without strategic alignment</li>
+              <li>You're looking for the cheapest option — we're not that</li>
+              <li>Your leadership team isn't willing to participate in content or positioning work</li>
+              <li>You think marketing is something you hire for after everything else is figured out</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta" id="contact">
+    <div class="container">
+      <div class="cta-inner">
+        <h2>Let's Build Your Growth Engine</h2>
+        <p>We take on 3-5 partners at a time so we can go deep, not wide. If you're building something that matters in AI or robotics, let's talk about what growth looks like for your company specifically.</p>
+        <a href="https://calendly.com/shash-singh/30-min-call" class="cta-btn" target="_blank">Book Your Free Strategy Call</a>
+        <p class="cta-subtext">30 minutes with Shash. No fluff. Bring your hardest growth question — we'll give you the honest answer.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-copy">&copy; 2025 Crescendo. All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="https://x.com/crescendoweb3" target="_blank">X / Twitter</a>
+        <a href="https://www.linkedin.com/company/crescendoweb3/" target="_blank">LinkedIn</a>
+        <a href="https://www.crescendo.gg" target="_blank">crescendo.gg</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "frontier-landing-page",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node serve.js"
+  }
+}
